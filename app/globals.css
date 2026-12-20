@@ -55,7 +55,8 @@ html[lang='bn'] .header nav a { font-size: 15px; letter-spacing: .02em; }
 .header nav a:hover, .header nav a[aria-current='page'] { color: var(--text); }
 .logo { font-family: var(--head); font-weight: 600; font-size: 34px; letter-spacing: .02em; text-transform: uppercase; text-align: center; line-height: 1; }
 html[lang='bn'] .logo { font-stretch: 78%; font-weight: 700; font-size: 32px; text-transform: none; }
-.subbar { display: flex; justify-content: flex-end; align-items: center; gap: 18px; padding: 10px 0 0; }
+.header .wrap { position: relative; }
+.subbar { position: absolute; top: 4px; right: 28px; display: flex; align-items: center; gap: 18px; }
 .lang { display: flex; gap: 2px; border: 1px solid var(--line); }
 .lang a { font-family: var(--head); font-size: 11.5px; letter-spacing: .12em; padding: 3px 10px; color: var(--muted); }
 .lang a.on { background: var(--text); color: var(--bg); }

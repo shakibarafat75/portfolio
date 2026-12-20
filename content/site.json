@@ -10,26 +10,134 @@
     "x": ""
   },
   "images": {
-    "hero": "",
-    "portrait": ""
+    "hero": "/images/hero.jpg",
+    "portrait": "/images/portrait.png"
   },
   "ventures": [
-    { "slug": "techtime", "name": "Techtime", "since": "2024", "url": "https://techtime.com.bd", "logo": "", "cover": "" },
-    { "slug": "movr", "name": "MOVR", "since": "", "url": "https://movr.store", "logo": "", "cover": "" },
-    { "slug": "techshaheb", "name": "TechShaheb", "since": "", "url": "https://techshaheb.com", "logo": "", "cover": "" },
-    { "slug": "buyo", "name": "buyo.bd", "since": "", "url": "https://buyo.bd", "logo": "", "cover": "" }
+    {
+      "slug": "techtime",
+      "name": "Techtime",
+      "since": "2024",
+      "url": "https://techtime.com.bd",
+      "logo": "",
+      "cover": ""
+    },
+    {
+      "slug": "movr",
+      "name": "MOVR",
+      "since": "",
+      "url": "https://movr.store",
+      "logo": "",
+      "cover": ""
+    },
+    {
+      "slug": "techshaheb",
+      "name": "TechShaheb",
+      "since": "",
+      "url": "https://techshaheb.com",
+      "logo": "",
+      "cover": ""
+    },
+    {
+      "slug": "buyo",
+      "name": "buyo.bd",
+      "since": "",
+      "url": "https://buyo.bd",
+      "logo": "",
+      "cover": ""
+    }
   ],
   "milestones": [
-    { "id": "m1", "year": "2004", "kind": "life" },
-    { "id": "m2", "year": "—", "kind": "lesson" },
-    { "id": "m3", "year": "2024", "kind": "win" },
-    { "id": "m4", "year": "2026", "kind": "win" }
+    {
+      "id": "m1",
+      "year": "2004",
+      "kind": "life"
+    },
+    {
+      "id": "m2",
+      "year": "—",
+      "kind": "lesson"
+    },
+    {
+      "id": "m3",
+      "year": "2024",
+      "kind": "win"
+    },
+    {
+      "id": "m4",
+      "year": "2026",
+      "kind": "win"
+    }
   ],
   "posts": [
-    { "slug": "amar-ma", "date": "2026-12-08", "category": "life", "cover": "" },
-    { "slug": "tarpor-1", "date": "2026-12-01", "category": "tarpor", "cover": "" },
-    { "slug": "starting-over", "date": "2026-11-20", "category": "thoughts", "cover": "" }
+    {
+      "slug": "amar-ma",
+      "date": "2026-12-08",
+      "category": "life",
+      "cover": ""
+    },
+    {
+      "slug": "tarpor-1",
+      "date": "2026-12-01",
+      "category": "tarpor",
+      "cover": ""
+    },
+    {
+      "slug": "starting-over",
+      "date": "2026-11-20",
+      "category": "thoughts",
+      "cover": ""
+    }
   ],
   "media": [],
-  "photos": []
+  "photos": [
+    {
+      "id": "g01",
+      "src": "/images/gallery/01.jpg"
+    },
+    {
+      "id": "g02",
+      "src": "/images/gallery/02.jpg"
+    },
+    {
+      "id": "g03",
+      "src": "/images/gallery/03.jpg"
+    },
+    {
+      "id": "g04",
+      "src": "/images/gallery/04.jpg"
+    },
+    {
+      "id": "g05",
+      "src": "/images/gallery/05.jpg"
+    },
+    {
+      "id": "g06",
+      "src": "/images/gallery/06.jpg"
+    },
+    {
+      "id": "g07",
+      "src": "/images/gallery/07.jpg"
+    },
+    {
+      "id": "g08",
+      "src": "/images/gallery/08.jpg"
+    },
+    {
+      "id": "g09",
+      "src": "/images/gallery/09.jpg"
+    },
+    {
+      "id": "g10",
+      "src": "/images/gallery/10.jpg"
+    },
+    {
+      "id": "g11",
+      "src": "/images/gallery/11.jpg"
+    },
+    {
+      "id": "g12",
+      "src": "/images/gallery/12.jpg"
+    }
+  ]
 }
