@@ -25,6 +25,20 @@
         "Motorola",
         "Black Shark",
         "Xiaomi"
+      ],
+      "stories": [
+        {
+          "id": "s1",
+          "image": "/images/hero.jpg"
+        },
+        {
+          "id": "s2",
+          "image": ""
+        },
+        {
+          "id": "s3",
+          "image": ""
+        }
       ]
     },
     {
@@ -32,35 +46,40 @@
       "from": "",
       "to": "",
       "url": "https://movr.store",
-      "brands": []
+      "brands": [],
+      "stories": []
     },
     {
       "id": "techshaheb",
       "from": "",
       "to": "",
       "url": "https://techshaheb.com",
-      "brands": []
+      "brands": [],
+      "stories": []
     },
     {
       "id": "buyo",
       "from": "",
       "to": "",
       "url": "https://buyo.bd",
-      "brands": []
+      "brands": [],
+      "stories": []
     },
     {
       "id": "farmvaly",
       "from": "2024",
       "to": "",
       "url": "",
-      "brands": []
+      "brands": [],
+      "stories": []
     },
     {
       "id": "previous",
       "from": "",
       "to": "",
       "url": "",
-      "brands": []
+      "brands": [],
+      "stories": []
     }
   ],
   "ventures": [

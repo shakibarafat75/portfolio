@@ -120,7 +120,8 @@
       ]
     },
     "career": "ক্যারিয়ার",
-    "present": "এখন"
+    "present": "এখন",
+    "achievements": "অর্জন"
   },
   "ventures": {
     "techtime": {
@@ -151,33 +152,49 @@
   "career": {
     "techtime": {
       "company": "Techtime Business Solutions Ltd.",
-      "role": "প্রতিষ্ঠাতা ও ব্যবস্থাপনা পরিচালক",
-      "summary": "সারা বাংলাদেশে মোবাইল ও গ্যাজেট ডিস্ট্রিবিউশন। পার্টনার নেটওয়ার্কের মাধ্যমে দেশজুড়ে পৌঁছানো।"
+      "stories": {
+        "s1": {
+          "title": "মেলায় Techtime টিম",
+          "text": "টেক মেলায় পুরো Techtime টিম একসাথে। [এখানে আপনার গল্প বসবে]"
+        },
+        "s2": {
+          "title": "Xiaomi-র সাথে পার্টনারশিপ",
+          "text": "[গল্পটা লিখুন, সাথে একটা ছবি দিন]"
+        },
+        "s3": {
+          "title": "[গল্পের শিরোনাম]",
+          "text": "[গল্পটা লিখুন, সাথে একটা ছবি দিন]"
+        }
+      },
+      "achievements": [
+        "দুই বছরে পার্টনার নেটওয়ার্কের মাধ্যমে সারা দেশে ডিস্ট্রিবিউশন",
+        "Xiaomi Bangladesh-এর ডিস্ট্রিবিউশন পার্টনার"
+      ]
     },
     "movr": {
       "company": "MOVR",
-      "role": "প্রতিষ্ঠাতা",
-      "summary": "নিজস্ব লাইফস্টাইল টেক ব্র্যান্ড।"
+      "stories": {},
+      "achievements": []
     },
     "techshaheb": {
       "company": "TechShaheb",
-      "role": "প্রতিষ্ঠাতা",
-      "summary": "বাংলা ও ইংরেজিতে টেক রিভিউ।"
+      "stories": {},
+      "achievements": []
     },
     "buyo": {
       "company": "buyo.bd",
-      "role": "প্রতিষ্ঠাতা",
-      "summary": "অনলাইন গ্যাজেট স্টোর।"
+      "stories": {},
+      "achievements": []
     },
     "farmvaly": {
       "company": "Farmvaly Bangladesh",
-      "role": "প্রতিষ্ঠাতা ও ব্যবস্থাপনা পরিচালক",
-      "summary": "[সাকিব ভাই বিস্তারিত দেবেন]"
+      "stories": {},
+      "achievements": []
     },
     "previous": {
       "company": "[আগের প্রতিষ্ঠানের নাম]",
-      "role": "[পদবি]",
-      "summary": "[এখানে কাজের সংক্ষিপ্ত বিবরণ বসবে]"
+      "stories": {},
+      "achievements": []
     }
   },
   "milestones": {

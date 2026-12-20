@@ -111,7 +111,8 @@
       ]
     },
     "career": "Career summary",
-    "present": "Present"
+    "present": "Present",
+    "achievements": "Achievements"
   },
   "ventures": {
     "techtime": {
@@ -142,33 +143,49 @@
   "career": {
     "techtime": {
       "company": "Techtime Business Solutions Ltd.",
-      "role": "Founder & Managing Director",
-      "summary": "Nationwide mobile and gadget distribution, reaching all of Bangladesh through a partner network."
+      "stories": {
+        "s1": {
+          "title": "The Techtime team at the fair",
+          "text": "The whole Techtime team together at a tech fair. [Your story goes here]"
+        },
+        "s2": {
+          "title": "Partnering with Xiaomi",
+          "text": "[Write the story and add a photo]"
+        },
+        "s3": {
+          "title": "[Story title]",
+          "text": "[Write the story and add a photo]"
+        }
+      },
+      "achievements": [
+        "Nationwide distribution through a partner network in two years",
+        "Distribution partner of Xiaomi Bangladesh"
+      ]
     },
     "movr": {
       "company": "MOVR",
-      "role": "Founder",
-      "summary": "Our own lifestyle tech brand."
+      "stories": {},
+      "achievements": []
     },
     "techshaheb": {
       "company": "TechShaheb",
-      "role": "Founder",
-      "summary": "Tech reviews in Bangla and English."
+      "stories": {},
+      "achievements": []
     },
     "buyo": {
       "company": "buyo.bd",
-      "role": "Founder",
-      "summary": "Online gadget store."
+      "stories": {},
+      "achievements": []
     },
     "farmvaly": {
       "company": "Farmvaly Bangladesh",
-      "role": "Founder & Managing Director",
-      "summary": "[Details coming from Shakib]"
+      "stories": {},
+      "achievements": []
     },
     "previous": {
       "company": "[Previous company name]",
-      "role": "[Title]",
-      "summary": "[Short description of the work goes here]"
+      "stories": {},
+      "achievements": []
     }
   },
   "milestones": {

@@ -39,7 +39,8 @@ function text(lang: Lang, group: 'career' | 'ventures' | 'milestones' | 'posts' 
   return merge(other, own)
 }
 
-export type CareerItem = (typeof site.career)[number] & { company: string; role: string; summary: string }
+export type CareerStory = { id: string; image: string; title: string; text: string }
+export type CareerItem = { id: string; from: string; to: string; url: string; brands: string[]; company: string; stories: CareerStory[]; achievements: string[] }
 export type Venture = (typeof site.ventures)[number] & { tagline: string; summary: string; role: string; body: string[] }
 export type Milestone = (typeof site.milestones)[number] & { title: string; text: string }
 export type Post = (typeof site.posts)[number] & { title: string; excerpt: string; body: string[] }
@@ -47,7 +48,12 @@ export type MediaItem = { id: string; type: string; url: string; source?: string
 export type Photo = { id: string; src: string; caption: string }
 
 /** career history, in the order written in site.json (newest first) */
-export const getCareer = (lang: Lang): CareerItem[] => site.career.map((c) => ({ ...c, ...text(lang, 'career', c.id) }))
+export const getCareer = (lang: Lang): CareerItem[] =>
+  site.career.map((c) => {
+    const tx = text(lang, 'career', c.id)
+    const stories = (c.stories as { id: string; image: string }[]).map((st) => ({ ...st, title: '', text: '', ...tx.stories?.[st.id] }))
+    return { ...c, company: tx.company || '', achievements: tx.achievements || [], stories }
+  })
 
 export const getVentures = (lang: Lang): Venture[] =>
   site.ventures.map((v) => {

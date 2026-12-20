@@ -30,10 +30,25 @@ export function CareerList({ items, lang }: { items: CareerItem[]; lang: Lang })
         <div key={c.id} className="row">
           <div className="d">{period(c)}</div>
           <div>
-            <div className="label">{c.role}</div>
             <h3>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.company}</a> : c.company}</h3>
-            <p>{c.summary}</p>
             {c.brands.length ? <div className="brands">{c.brands.map((b) => <span key={b}>{b}</span>)}</div> : null}
+            {c.stories.length ? (
+              <div className="stories">
+                {c.stories.map((st) => (
+                  <div key={st.id} className="story">
+                    {st.image ? <div className="frame"><img src={st.image} alt={st.title} loading="lazy" /></div> : null}
+                    {st.title ? <h4>{st.title}</h4> : null}
+                    {st.text ? <p>{st.text}</p> : null}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {c.achievements.length ? (
+              <div className="achievements">
+                <div className="label">{ui.achievements}</div>
+                <ul>{c.achievements.map((a) => <li key={a}>{a}</li>)}</ul>
+              </div>
+            ) : null}
           </div>
         </div>
       ))}

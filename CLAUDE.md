@@ -37,7 +37,7 @@ More background (design history, people, domain): `shakib-info-bd-project-knowle
 | Name, tagline, about story, stats, quote | `content/bn.json` / `content/en.json` → `profile` |
 | Page intro lines | `…json` → `pages` |
 | Menu words, buttons, form labels, months | `…json` → `ui` |
-| Career summary (home, after the cover) | `site.json` → `career` (id, from, to, url, brands; newest first) + `…json` → `career.<id>` (company, role, summary). Empty `to` shows "Present" |
+| Career summary (home, after the cover) | `site.json` → `career`: id, from, to (empty = Present), url, brands, stories [{ id, image }] (newest first). Text in `…json` → `career.<id>`: company, stories.<storyId> { title, text }, achievements [ ]. Add as many stories as needed; a story without an image shows text only |
 | Ventures | `site.json` → `ventures` (slug, name, url, logo, cover) + `…json` → `ventures.<slug>` (tagline, summary, role, body) |
 | Journey / timeline | `site.json` → `milestones` (id, year, kind: `win` / `life` / `lesson`) + `…json` → `milestones.<id>` |
 | Writing (blog posts) | `site.json` → `posts` (slug, date, category, cover) + `…json` → `posts.<slug>` (title, excerpt, body) |
