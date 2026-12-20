@@ -36,7 +36,7 @@ export default async function Post({ params }: { params: Promise<{ lang: Lang; s
         {p.excerpt ? <p>{p.excerpt}</p> : null}
       </div></header>
       <div className="wrap" style={{ paddingBottom: 110 }}>
-        {p.cover ? <div className="article-cover" style={{ backgroundImage: `url(${p.cover})` }} /> : null}
+        {p.cover ? <img className="article-cover" src={p.cover} alt="" /> : null}
         <div className="narrow">
           <Prose value={p.body} />
           <div className="share">

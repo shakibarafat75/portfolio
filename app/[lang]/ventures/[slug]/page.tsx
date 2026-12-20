@@ -35,7 +35,7 @@ export default async function Venture({ params }: { params: Promise<{ lang: Lang
         </div>
       </div></header>
       <section className="section" style={{ paddingTop: 10 }}><div className="wrap">
-        {v.cover ? <div className="article-cover" style={{ backgroundImage: `url(${v.cover})` }} /> : null}
+        {v.cover ? <img className="article-cover" src={v.cover} alt="" /> : null}
         <div className="narrow"><Prose value={v.body} /></div>
       </div></section>
     </>

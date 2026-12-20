@@ -45,7 +45,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       <section className="section">
         <div className="wrap split">
           <div>
-            {portrait ? <div className="portrait" style={{ backgroundImage: `url(${portrait})` }} /> : <div className="portrait placeholder">S</div>}
+            {portrait ? <img className="portrait" src={portrait} alt={s.name} /> : <div className="portrait placeholder">S</div>}
           </div>
           <div>
             <div className="label">{ui.nav.about}</div>
