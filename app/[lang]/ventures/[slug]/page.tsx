@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getDict, getVenture, site } from '@/lib/content'
+import { getDict, getVenture, ventureSlugs } from '@/lib/content'
 import { href, num, langs, type Lang } from '@/lib/i18n'
 import Prose from '@/components/Prose'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return langs.flatMap((lang) => site.ventures.map((v) => ({ lang, slug: v.slug })))
+  return langs.flatMap((lang) => ventureSlugs().map((slug) => ({ lang, slug })))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {

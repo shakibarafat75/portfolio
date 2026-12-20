@@ -1,15 +1,16 @@
 /**
- * Shows a long text written as a list of paragraphs in the JSON files.
- *   "## Heading"            → heading
- *   "### Small heading"     → smaller heading
- *   "![caption](/images/x.jpg)" → photo with caption
- *   anything else           → normal paragraph
+ * Shows a long text. Paragraphs are separated by an empty line.
+ *   "## Heading"                 → heading
+ *   "### Small heading"          → smaller heading
+ *   "![caption](/images/x.jpg)"  → photo with caption
+ *   anything else                → normal paragraph
  */
-export default function Prose({ value }: { value?: string[] }) {
-  if (!value?.length) return null
+export default function Prose({ value }: { value?: string }) {
+  const blocks = (value || '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)
+  if (!blocks.length) return null
   return (
     <div className="prose">
-      {value.map((line, i) => {
+      {blocks.map((line, i) => {
         if (line.startsWith('### ')) return <h3 key={i}>{line.slice(4)}</h3>
         if (line.startsWith('## ')) return <h2 key={i}>{line.slice(3)}</h2>
         const imgMatch = line.match(/^!\[(.*)\]\((.+)\)$/)

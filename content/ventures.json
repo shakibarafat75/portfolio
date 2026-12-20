@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "slug": "techtime",
+      "name": "Techtime",
+      "since": "2024",
+      "url": "https://techtime.com.bd",
+      "logo": "",
+      "cover": "",
+      "bn": {
+        "tagline": "সারা বাংলাদেশে মোবাইল ও গ্যাজেট ডিস্ট্রিবিউশন",
+        "summary": "ডিসেম্বর ২০২৪-এ যাত্রা শুরু। মাত্র দুই বছরে পার্টনার নেটওয়ার্কের মাধ্যমে সারা দেশে ডিস্ট্রিবিউশন। MOVR, Recci, Motorola, Black Shark ও Xiaomi-র মতো ব্র্যান্ড নিয়ে কাজ করে।",
+        "role": "",
+        "body": ""
+      },
+      "en": {
+        "tagline": "Nationwide mobile & gadget distribution",
+        "summary": "Founded in December 2024. In two years it built nationwide distribution through a partner network, carrying brands like MOVR, Recci, Motorola, Black Shark and Xiaomi.",
+        "role": "",
+        "body": ""
+      }
+    },
+    {
+      "slug": "movr",
+      "name": "MOVR",
+      "since": "",
+      "url": "https://movr.store",
+      "logo": "",
+      "cover": "",
+      "bn": {
+        "tagline": "নিজস্ব লাইফস্টাইল টেক ব্র্যান্ড",
+        "summary": "প্রতিদিনের জীবনের জন্য স্টাইলিশ আর কাজের গ্যাজেট। MOVR আমাদের নিজের ব্র্যান্ড, নিজেদের ভাবনা থেকে তৈরি।",
+        "role": "",
+        "body": ""
+      },
+      "en": {
+        "tagline": "Our own lifestyle tech brand",
+        "summary": "Stylish, useful gadgets for everyday life. MOVR is our own brand, built from our own ideas.",
+        "role": "",
+        "body": ""
+      }
+    },
+    {
+      "slug": "techshaheb",
+      "name": "TechShaheb",
+      "since": "",
+      "url": "https://techshaheb.com",
+      "logo": "",
+      "cover": "",
+      "bn": {
+        "tagline": "বাংলা ও ইংরেজিতে টেক রিভিউ",
+        "summary": "ফোন, গ্যাজেট আর নতুন প্রযুক্তির সৎ রিভিউ, যেন মানুষ কেনার আগে সঠিক সিদ্ধান্ত নিতে পারে।",
+        "role": "",
+        "body": ""
+      },
+      "en": {
+        "tagline": "Tech reviews in Bangla and English",
+        "summary": "Honest reviews of phones, gadgets and new tech, so people can choose well before they buy.",
+        "role": "",
+        "body": ""
+      }
+    },
+    {
+      "slug": "buyo",
+      "name": "buyo.bd",
+      "since": "",
+      "url": "https://buyo.bd",
+      "logo": "",
+      "cover": "",
+      "bn": {
+        "tagline": "অনলাইন গ্যাজেট স্টোর",
+        "summary": "অরিজিনাল প্রোডাক্ট, সহজ অর্ডার আর ঘরে বসে ডেলিভারি।",
+        "role": "",
+        "body": ""
+      },
+      "en": {
+        "tagline": "Online gadget store",
+        "summary": "Genuine products, simple ordering and delivery to your door.",
+        "role": "",
+        "body": ""
+      }
+    }
+  ]
+}

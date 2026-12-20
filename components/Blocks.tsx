@@ -34,8 +34,8 @@ export function CareerList({ items, lang }: { items: CareerItem[]; lang: Lang })
             {c.brands.length ? <div className="brands">{c.brands.map((b) => <span key={b}>{b}</span>)}</div> : null}
             {c.stories.length ? (
               <div className="stories">
-                {c.stories.map((st) => (
-                  <div key={st.id} className="story">
+                {c.stories.map((st, i) => (
+                  <div key={i} className="story">
                     {st.image ? <div className="frame"><img src={st.image} alt={st.title} loading="lazy" /></div> : null}
                     {st.title ? <h4>{st.title}</h4> : null}
                     {st.text ? <p>{st.text}</p> : null}
@@ -65,8 +65,8 @@ export function Timeline({ items, lang }: { items: Milestone[]; lang: Lang }) {
         <span><i />{ui.lesson}</span>
       </div>
       <div className="timeline">
-        {items.map((m) => (
-          <div key={m.id} className={`step ${m.kind || ''}`}>
+        {items.map((m, i) => (
+          <div key={i} className={`step ${m.kind || ''}`}>
             <div className="year">{num(m.year, lang)}</div>
             <h3>{m.title}</h3>
             <p>{m.text}</p>
@@ -95,10 +95,10 @@ export function PostRows({ items, lang }: { items: Post[]; lang: Lang }) {
 
 export function toMediaCards(items: MediaItem[], lang: Lang): MediaCard[] {
   const types = getDict(lang).ui.mediaTypes as Record<string, string>
-  return items.map((m) => {
+  return items.map((m, i) => {
     const yt = youtubeId(m.url)
     return {
-      key: m.id,
+      key: String(i),
       title: m.title,
       type: types[m.type || 'video'] || '',
       source: m.source,

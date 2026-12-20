@@ -4,7 +4,7 @@
     "kicker": "Entrepreneur · Writer · Father",
     "tagline": "I work to put technology within everyone’s reach, and in quieter hours I write about the small moments that make a life.",
     "aboutShort": "Once, I walked away from everything and started again from zero. It was frightening, but I had my family beside me and a belief that honest work is never wasted. Today I build Techtime, MOVR, TechShaheb and buyo.bd. Alongside the work, this site holds my failures, my wins, my thoughts and the people I love.",
-    "aboutBody": [],
+    "aboutBody": "",
     "quote": "Keeping the promises I made to my mother is the greatest motivation I have.",
     "location": "Bangladesh"
   },
@@ -113,122 +113,5 @@
     "career": "Career summary",
     "present": "Present",
     "achievements": "Achievements"
-  },
-  "ventures": {
-    "techtime": {
-      "tagline": "Nationwide mobile & gadget distribution",
-      "summary": "Founded in December 2024. In two years it built nationwide distribution through a partner network, carrying brands like MOVR, Recci, Motorola, Black Shark and Xiaomi.",
-      "role": "",
-      "body": []
-    },
-    "movr": {
-      "tagline": "Our own lifestyle tech brand",
-      "summary": "Stylish, useful gadgets for everyday life. MOVR is our own brand, built from our own ideas.",
-      "role": "",
-      "body": []
-    },
-    "techshaheb": {
-      "tagline": "Tech reviews in Bangla and English",
-      "summary": "Honest reviews of phones, gadgets and new tech, so people can choose well before they buy.",
-      "role": "",
-      "body": []
-    },
-    "buyo": {
-      "tagline": "Online gadget store",
-      "summary": "Genuine products, simple ordering and delivery to your door.",
-      "role": "",
-      "body": []
-    }
-  },
-  "career": {
-    "techtime": {
-      "company": "Techtime Business Solutions Ltd.",
-      "stories": {
-        "s1": {
-          "title": "The Techtime team at the fair",
-          "text": "The whole Techtime team together at a tech fair. [Your story goes here]"
-        },
-        "s2": {
-          "title": "Partnering with Xiaomi",
-          "text": "[Write the story and add a photo]"
-        },
-        "s3": {
-          "title": "[Story title]",
-          "text": "[Write the story and add a photo]"
-        }
-      },
-      "achievements": [
-        "Nationwide distribution through a partner network in two years",
-        "Distribution partner of Xiaomi Bangladesh"
-      ]
-    },
-    "movr": {
-      "company": "MOVR",
-      "stories": {},
-      "achievements": []
-    },
-    "techshaheb": {
-      "company": "TechShaheb",
-      "stories": {},
-      "achievements": []
-    },
-    "buyo": {
-      "company": "buyo.bd",
-      "stories": {},
-      "achievements": []
-    },
-    "farmvaly": {
-      "company": "Farmvaly Bangladesh",
-      "stories": {},
-      "achievements": []
-    },
-    "previous": {
-      "company": "[Previous company name]",
-      "stories": {},
-      "achievements": []
-    }
-  },
-  "milestones": {
-    "m1": {
-      "title": "Meeting my life partner",
-      "text": "A boy of twenty-one and a girl of eighteen. That meeting became a lifetime."
-    },
-    "m2": {
-      "title": "Starting over from zero",
-      "text": "Leaving a large company to begin again. The year and the full story are coming soon."
-    },
-    "m3": {
-      "title": "Techtime begins",
-      "text": "Techtime launched in December 2024."
-    },
-    "m4": {
-      "title": "Nationwide distribution",
-      "text": "Reaching all of Bangladesh through a partner network in two years."
-    }
-  },
-  "posts": {
-    "amar-ma": {
-      "title": "My Mother",
-      "excerpt": "About the woman our whole family revolved around.",
-      "body": [
-        "About the woman our whole family revolved around. This is a sample post; the real story is coming soon."
-      ]
-    },
-    "tarpor-1": {
-      "title": "Tarpor — Part 1",
-      "excerpt": "A boy of twenty-one and a girl of eighteen.",
-      "body": [
-        "A boy of twenty-one and a girl of eighteen. This is a sample post; the real story is coming soon."
-      ]
-    },
-    "starting-over": {
-      "title": "Starting again from zero",
-      "excerpt": "The day I walked away.",
-      "body": [
-        "The day I walked away. This is a sample post; the real story is coming soon."
-      ]
-    }
-  },
-  "media": {},
-  "photos": {}
+  }
 }

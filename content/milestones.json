@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "year": "2004",
+      "kind": "life",
+      "bn": {
+        "title": "জীবনসঙ্গীর সাথে দেখা",
+        "text": "একুশ বছরের একটা ছেলে আর আঠারো বছরের একটা মেয়ে। সেই দেখাটাই সারাজীবনের হয়ে গেল।"
+      },
+      "en": {
+        "title": "Meeting my life partner",
+        "text": "A boy of twenty-one and a girl of eighteen. That meeting became a lifetime."
+      }
+    },
+    {
+      "year": "—",
+      "kind": "lesson",
+      "bn": {
+        "title": "সব ছেড়ে নতুন করে শুরু",
+        "text": "বড় একটা প্রতিষ্ঠান ছেড়ে শূন্য থেকে শুরু। সাল আর পুরো গল্পটা শীঘ্রই।"
+      },
+      "en": {
+        "title": "Starting over from zero",
+        "text": "Leaving a large company to begin again. The year and the full story are coming soon."
+      }
+    },
+    {
+      "year": "2024",
+      "kind": "win",
+      "bn": {
+        "title": "Techtime-এর যাত্রা শুরু",
+        "text": "ডিসেম্বর ২০২৪-এ Techtime শুরু।"
+      },
+      "en": {
+        "title": "Techtime begins",
+        "text": "Techtime launched in December 2024."
+      }
+    },
+    {
+      "year": "2026",
+      "kind": "win",
+      "bn": {
+        "title": "সারা দেশে ডিস্ট্রিবিউশন",
+        "text": "দুই বছরে পার্টনার নেটওয়ার্কের মাধ্যমে সারা বাংলাদেশে পৌঁছানো।"
+      },
+      "en": {
+        "title": "Nationwide distribution",
+        "text": "Reaching all of Bangladesh through a partner network in two years."
+      }
+    }
+  ]
+}

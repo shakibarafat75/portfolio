@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getDict, getPost, site } from '@/lib/content'
+import { getDict, getPost, postSlugs, site } from '@/lib/content'
 import { href, fmtDate, num, langs, type Lang } from '@/lib/i18n'
 import Prose from '@/components/Prose'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return langs.flatMap((lang) => site.posts.map((p) => ({ lang, slug: p.slug })))
+  return langs.flatMap((lang) => postSlugs().map((slug) => ({ lang, slug })))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
@@ -24,7 +24,7 @@ export default async function Post({ params }: { params: Promise<{ lang: Lang; s
   if (!p) notFound()
   const { ui } = getDict(lang)
   const cats = ui.categories as Record<string, string>
-  const words = p.body.join(' ').split(/\s+/).filter(Boolean).length
+  const words = p.body.split(/\s+/).filter(Boolean).length
   const mins = Math.max(1, Math.ceil(words / 200))
   const url = `${site.url}${href(lang, `/writing/${slug}`)}`
   return (

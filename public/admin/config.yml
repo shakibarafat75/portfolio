@@ -1,0 +1,284 @@
+# Decap CMS settings for shakib.info.bd (opens at /admin)
+# Every Save makes a commit on GitHub `main`, and Vercel then updates the site by itself.
+backend:
+  name: github
+  repo: shakibarafat75/portfolio
+  branch: main
+  auth_endpoint: api/auth   # our own login route (app/api/auth); base_url is set in index.html
+
+locale: en
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# Reusable field groups (YAML anchors)
+x-text: &text { widget: string, required: false }
+x-long: &long { widget: text, required: false }
+x-body: &body
+  label: Long text
+  name: body
+  widget: text
+  required: false
+  hint: "Leave an empty line between paragraphs. '## ' at the start makes a heading. '![caption](/images/uploads/photo.jpg)' adds a photo."
+
+x-lang-file: &langFields
+  - label: Profile
+    name: profile
+    widget: object
+    fields:
+      - { <<: *text, label: Name, name: name }
+      - { <<: *text, label: "Short line under the name", name: kicker }
+      - { <<: *long, label: Tagline, name: tagline }
+      - { <<: *long, label: "About (short, on Home)", name: aboutShort }
+      - { <<: *body, label: "About (full story, on About page)", name: aboutBody }
+      - { <<: *long, label: Quote, name: quote }
+      - { <<: *text, label: Location, name: location }
+  - label: Page intro lines
+    name: pages
+    widget: object
+    collapsed: true
+    fields:
+      - label: Home
+        name: home
+        widget: object
+        fields:
+          - { <<: *text, label: "Career summary line", name: careerLead }
+          - { <<: *text, label: "Ventures line", name: venturesLead }
+          - { <<: *text, label: "Journey line", name: journeyLead }
+          - { <<: *text, label: "Writing line", name: writingLead }
+          - { <<: *text, label: "Media line", name: mediaLead }
+          - { <<: *long, label: "Contact line", name: contactLead }
+      - { label: Ventures page, name: ventures, widget: object, fields: [{ <<: *long, label: Intro, name: lead }] }
+      - { label: Writing page, name: writing, widget: object, fields: [{ <<: *long, label: Intro, name: lead }] }
+      - { label: Media page, name: media, widget: object, fields: [{ <<: *long, label: Intro, name: lead }] }
+      - { label: Gallery page, name: gallery, widget: object, fields: [{ <<: *long, label: Intro, name: lead }] }
+      - { label: Contact page, name: contact, widget: object, fields: [{ <<: *long, label: Intro, name: lead }] }
+      - { label: "Page not found", name: notFound, widget: object, fields: [{ <<: *long, label: Text, name: text }] }
+  - label: "Menu, buttons and small words"
+    name: ui
+    widget: object
+    collapsed: true
+    fields:
+      - label: Menu
+        name: nav
+        widget: object
+        fields:
+          - { <<: *text, label: Home, name: home }
+          - { <<: *text, label: About, name: about }
+          - { <<: *text, label: Ventures, name: ventures }
+          - { <<: *text, label: Writing, name: writing }
+          - { <<: *text, label: Media, name: media }
+          - { <<: *text, label: Gallery, name: gallery }
+          - { <<: *text, label: Contact, name: contact }
+      - { <<: *text, label: "Career section title", name: career }
+      - { <<: *text, label: "Present (in dates)", name: present }
+      - { <<: *text, label: "Achievements title", name: achievements }
+      - { <<: *text, label: "Read more", name: readMore }
+      - { <<: *text, label: "View all", name: viewAll }
+      - { <<: *text, label: "Visit site", name: visit }
+      - { <<: *text, label: Since, name: since }
+      - { <<: *text, label: Role, name: role }
+      - { <<: *text, label: "Journey title", name: journey }
+      - { <<: *text, label: "Win (timeline)", name: win }
+      - { <<: *text, label: "Lesson & life (timeline)", name: lesson }
+      - { <<: *text, label: "Latest writing title", name: latestWriting }
+      - { <<: *text, label: "In the media title", name: inMedia }
+      - { <<: *text, label: "Back to top", name: backToTop }
+      - { <<: *text, label: "Get in touch", name: getInTouch }
+      - { <<: *text, label: "All ventures", name: allVentures }
+      - { <<: *text, label: "All writing", name: allWriting }
+      - { <<: *text, label: "Coming soon", name: empty }
+      - { <<: *text, label: "Page not found", name: notFound }
+      - { <<: *text, label: "Back to home", name: goHome }
+      - { <<: *text, label: Share, name: share }
+      - { <<: *text, label: "min read", name: minRead }
+      - { <<: *text, label: Phone, name: phone }
+      - { <<: *text, label: Location, name: location }
+      - { label: Months, name: months, widget: list, field: { label: Month, name: month, widget: string } }
+      - label: Writing categories
+        name: categories
+        widget: object
+        fields:
+          - { <<: *text, label: All, name: all }
+          - { <<: *text, label: Life, name: life }
+          - { <<: *text, label: Thoughts, name: thoughts }
+          - { <<: *text, label: Work, name: work }
+          - { <<: *text, label: Tarpor, name: tarpor }
+      - label: Media types
+        name: mediaTypes
+        widget: object
+        fields:
+          - { <<: *text, label: Video, name: video }
+          - { <<: *text, label: Press, name: press }
+          - { <<: *text, label: Interview, name: interview }
+          - { <<: *text, label: Talk, name: talk }
+      - label: Contact form
+        name: form
+        widget: object
+        fields:
+          - { <<: *text, label: Name, name: name }
+          - { <<: *text, label: Email, name: email }
+          - { <<: *text, label: Subject, name: topic }
+          - { <<: *text, label: Message, name: message }
+          - { <<: *text, label: "Send button", name: send }
+          - { <<: *text, label: Sending, name: sending }
+          - { <<: *text, label: "Sent message", name: ok }
+          - { <<: *text, label: "Error message", name: err }
+          - { label: "Subject choices", name: topics, widget: list, field: { label: Choice, name: topic, widget: string } }
+
+collections:
+  - name: settings
+    label: "Site texts & settings"
+    format: json
+    editor: { preview: false }
+    files:
+      - name: bn
+        label: "বাংলা লেখা (Bangla text)"
+        file: content/bn.json
+        fields: *langFields
+      - name: en
+        label: "English text"
+        file: content/en.json
+        fields: *langFields
+      - name: site
+        label: "Contact, social links & main photos"
+        file: content/site.json
+        fields:
+          - { label: "Website address", name: url, widget: hidden }
+          - { <<: *text, label: Email, name: email }
+          - { <<: *text, label: Phone, name: phone }
+          - label: Social links
+            name: socials
+            widget: object
+            fields:
+              - { <<: *text, label: YouTube, name: youtube }
+              - { <<: *text, label: Instagram, name: instagram }
+              - { <<: *text, label: Facebook, name: facebook }
+              - { <<: *text, label: LinkedIn, name: linkedin }
+              - { <<: *text, label: X, name: x }
+          - label: Main photos
+            name: images
+            widget: object
+            fields:
+              - { label: "Home cover photo", name: hero, widget: image, required: false }
+              - { label: "Portrait", name: portrait, widget: image, required: false }
+
+  - name: lists
+    label: "Career, ventures, writing & photos"
+    format: json
+    editor: { preview: false }
+    files:
+      - name: career
+        label: "Career summary"
+        file: content/career.json
+        fields:
+          - label: Companies
+            name: items
+            widget: list
+            summary: "{{fields.bn.company}}"
+            hint: "Newest first. Drag to reorder."
+            fields:
+              - { label: "ID (English letters, no spaces)", name: id, widget: string }
+              - { <<: *text, label: "From year", name: from }
+              - { <<: *text, label: "To year (empty = Present)", name: to }
+              - { <<: *text, label: "Website link", name: url }
+              - { label: Brands, name: brands, widget: list, required: false, field: { label: Brand, name: brand, widget: string } }
+              - label: "বাংলা"
+                name: bn
+                widget: object
+                fields:
+                  - { <<: *text, label: Company name, name: company }
+                  - { label: Achievements, name: achievements, widget: list, required: false, field: { label: Achievement, name: item, widget: string } }
+              - label: English
+                name: en
+                widget: object
+                fields:
+                  - { <<: *text, label: Company name, name: company }
+                  - { label: Achievements, name: achievements, widget: list, required: false, field: { label: Achievement, name: item, widget: string } }
+              - label: Stories
+                name: stories
+                widget: list
+                required: false
+                summary: "{{fields.bn.title}}"
+                fields:
+                  - { label: Photo, name: image, widget: image, required: false }
+                  - { label: "বাংলা", name: bn, widget: object, fields: [{ <<: *text, label: Title, name: title }, { <<: *long, label: Story, name: text }] }
+                  - { label: English, name: en, widget: object, fields: [{ <<: *text, label: Title, name: title }, { <<: *long, label: Story, name: text }] }
+
+      - name: ventures
+        label: Ventures
+        file: content/ventures.json
+        fields:
+          - label: Ventures
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Link name (English letters, no spaces)", name: slug, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { <<: *text, label: "Start year", name: since }
+              - { <<: *text, label: "Website link", name: url }
+              - { label: Logo, name: logo, widget: image, required: false }
+              - { label: "Cover photo", name: cover, widget: image, required: false }
+              - { label: "বাংলা", name: bn, widget: object, fields: [{ <<: *text, label: "One-line description", name: tagline }, { <<: *long, label: Summary, name: summary }, { <<: *text, label: "My role", name: role }, *body] }
+              - { label: English, name: en, widget: object, fields: [{ <<: *text, label: "One-line description", name: tagline }, { <<: *long, label: Summary, name: summary }, { <<: *text, label: "My role", name: role }, *body] }
+
+      - name: milestones
+        label: "Journey (timeline)"
+        file: content/milestones.json
+        fields:
+          - label: Milestones
+            name: items
+            widget: list
+            summary: "{{fields.year}} · {{fields.bn.title}}"
+            fields:
+              - { <<: *text, label: Year, name: year }
+              - { label: Kind, name: kind, widget: select, options: [{ label: Win, value: win }, { label: Life, value: life }, { label: Lesson, value: lesson }] }
+              - { label: "বাংলা", name: bn, widget: object, fields: [{ <<: *text, label: Title, name: title }, { <<: *long, label: Text, name: text }] }
+              - { label: English, name: en, widget: object, fields: [{ <<: *text, label: Title, name: title }, { <<: *long, label: Text, name: text }] }
+
+      - name: posts
+        label: "Writing (posts)"
+        file: content/posts.json
+        fields:
+          - label: Posts
+            name: items
+            widget: list
+            summary: "{{fields.date}} · {{fields.bn.title}}"
+            fields:
+              - { label: "Link name (English letters, no spaces)", name: slug, widget: string }
+              - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: Category, name: category, widget: select, options: [{ label: Life, value: life }, { label: Thoughts, value: thoughts }, { label: Work, value: work }, { label: Tarpor, value: tarpor }] }
+              - { label: "Cover photo", name: cover, widget: image, required: false }
+              - { label: "বাংলা", name: bn, widget: object, fields: [{ <<: *text, label: Title, name: title }, { <<: *long, label: "Short intro", name: excerpt }, *body] }
+              - { label: English, name: en, widget: object, fields: [{ <<: *text, label: Title, name: title }, { <<: *long, label: "Short intro", name: excerpt }, *body] }
+
+      - name: media
+        label: "Media (YouTube, press)"
+        file: content/media.json
+        fields:
+          - label: Media
+            name: items
+            widget: list
+            required: false
+            summary: "{{fields.bn.title}}"
+            fields:
+              - { label: Type, name: type, widget: select, options: [{ label: Video, value: video }, { label: Press, value: press }, { label: Interview, value: interview }, { label: Talk, value: talk }] }
+              - { label: "Link (YouTube or news)", name: url, widget: string }
+              - { <<: *text, label: "Source (e.g. Prothom Alo)", name: source }
+              - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+              - { label: "Thumbnail (not needed for YouTube)", name: thumbnail, widget: image, required: false }
+              - { label: "বাংলা", name: bn, widget: object, fields: [{ <<: *text, label: Title, name: title }] }
+              - { label: English, name: en, widget: object, fields: [{ <<: *text, label: Title, name: title }] }
+
+      - name: photos
+        label: Gallery
+        file: content/photos.json
+        fields:
+          - label: Photos
+            name: items
+            widget: list
+            summary: "{{fields.src}}"
+            fields:
+              - { label: Photo, name: src, widget: image }
+              - { label: "বাংলা", name: bn, widget: object, fields: [{ <<: *text, label: Caption, name: caption }] }
+              - { label: English, name: en, widget: object, fields: [{ <<: *text, label: Caption, name: caption }] }
