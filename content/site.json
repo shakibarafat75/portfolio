@@ -1,0 +1,35 @@
+{
+  "url": "https://shakib.info.bd",
+  "email": "hello@shakib.info.bd",
+  "phone": "",
+  "socials": {
+    "youtube": "",
+    "instagram": "",
+    "facebook": "",
+    "linkedin": "",
+    "x": ""
+  },
+  "images": {
+    "hero": "",
+    "portrait": ""
+  },
+  "ventures": [
+    { "slug": "techtime", "name": "Techtime", "since": "2024", "url": "https://techtime.com.bd", "logo": "", "cover": "" },
+    { "slug": "movr", "name": "MOVR", "since": "", "url": "https://movr.store", "logo": "", "cover": "" },
+    { "slug": "techshaheb", "name": "TechShaheb", "since": "", "url": "https://techshaheb.com", "logo": "", "cover": "" },
+    { "slug": "buyo", "name": "buyo.bd", "since": "", "url": "https://buyo.bd", "logo": "", "cover": "" }
+  ],
+  "milestones": [
+    { "id": "m1", "year": "2004", "kind": "life" },
+    { "id": "m2", "year": "—", "kind": "lesson" },
+    { "id": "m3", "year": "2024", "kind": "win" },
+    { "id": "m4", "year": "2026", "kind": "win" }
+  ],
+  "posts": [
+    { "slug": "amar-ma", "date": "2026-12-08", "category": "life", "cover": "" },
+    { "slug": "tarpor-1", "date": "2026-12-01", "category": "tarpor", "cover": "" },
+    { "slug": "starting-over", "date": "2026-11-20", "category": "thoughts", "cover": "" }
+  ],
+  "media": [],
+  "photos": []
+}

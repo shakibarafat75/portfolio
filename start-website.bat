@@ -39,7 +39,7 @@ if not exist "node_modules\next" (
 
 if not exist ".env.local" (
   copy ".env.example" ".env.local" >nul
-  echo [OK] Created .env.local  ^(add Sanity Project ID here later^)
+  echo [OK] Created .env.local  ^(add email keys here later^)
 )
 
 echo.

@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
-import { t, type Lang } from '@/lib/i18n'
+import type { Dict } from '@/lib/content'
 
-export default function ContactForm({ lang, email }: { lang: Lang; email?: string }) {
+export default function ContactForm({ f, email }: { f: Dict['ui']['form']; email?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -14,21 +14,20 @@ export default function ContactForm({ lang, email }: { lang: Lang; email?: strin
       if (r.ok) (e.target as HTMLFormElement).reset()
     } catch { setState('err') }
   }
-  const f = t.form
   return (
     <form className="form" onSubmit={submit}>
-      {state === 'ok' && <div className="msg">{f.ok[lang]}</div>}
-      {state === 'err' && <div className="msg">{f.err[lang]}{email ? ` ${email}` : ''}</div>}
+      {state === 'ok' && <div className="msg">{f.ok}</div>}
+      {state === 'err' && <div className="msg">{f.err}{email ? ` ${email}` : ''}</div>}
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden />
       <div className="two">
-        <label><span className="label">{f.name[lang]}</span><input name="name" required maxLength={120} /></label>
-        <label><span className="label">{f.email[lang]}</span><input name="email" type="email" required maxLength={160} /></label>
+        <label><span className="label">{f.name}</span><input name="name" required maxLength={120} /></label>
+        <label><span className="label">{f.email}</span><input name="email" type="email" required maxLength={160} /></label>
       </div>
-      <label><span className="label">{f.topic[lang]}</span>
-        <select name="topic">{f.topics[lang].map((x) => <option key={x}>{x}</option>)}</select>
+      <label><span className="label">{f.topic}</span>
+        <select name="topic">{f.topics.map((x) => <option key={x}>{x}</option>)}</select>
       </label>
-      <label><span className="label">{f.message[lang]}</span><textarea name="message" rows={6} required maxLength={5000} /></label>
-      <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? f.sending[lang] : f.send[lang]}</button>
+      <label><span className="label">{f.message}</span><textarea name="message" rows={6} required maxLength={5000} /></label>
+      <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? f.sending : f.send}</button>
     </form>
   )
 }

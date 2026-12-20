@@ -3,6 +3,8 @@
 > Everything an assistant or developer needs to keep working on Shakib Arafat's personal website.
 > Last updated: 20 December 2026.
 
+> **Update 20 Dec 2026:** Sanity was removed. There is no CMS: all content is in `content/*.json` and Claude edits it. Code is on GitHub (`shakibarafat75/portfolio`). Sections below that mention Sanity, `/studio` or the push failure are history. `CLAUDE.md` is the current source of truth.
+
 ---
 
 ## 1. Working with Shakib (read first)

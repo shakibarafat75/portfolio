@@ -2,20 +2,21 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { href, t, type Lang } from '@/lib/i18n'
+import { href, type Lang } from '@/lib/i18n'
+import type { Dict } from '@/lib/content'
 import { Icon, Socials } from './Icons'
 
-export default function Header({ lang, name, socials }: { lang: Lang; name: string; socials?: Record<string, string> }) {
+export default function Header({ lang, name, nav, socials }: { lang: Lang; name: string; nav: Dict['ui']['nav']; socials?: Record<string, string> }) {
   const path = usePathname() || '/'
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [path])
 
-  const left = [['/', t.nav.home], ['/about', t.nav.about], ['/ventures', t.nav.ventures]] as const
-  const right = [['/writing', t.nav.writing], ['/media', t.nav.media], ['/gallery', t.nav.gallery], ['/contact', t.nav.contact]] as const
+  const left = [['/', nav.home], ['/about', nav.about], ['/ventures', nav.ventures]] as const
+  const right = [['/writing', nav.writing], ['/media', nav.media], ['/gallery', nav.gallery], ['/contact', nav.contact]] as const
   const clean = path.replace(/^\/en(?=\/|$)/, '') || '/'
   const isOn = (p: string) => (p === '/' ? clean === '/' : clean.startsWith(p))
-  const link = ([p, label]: readonly [string, { bn: string; en: string }]) => (
-    <Link key={p} href={href(lang, p)} aria-current={isOn(p) ? 'page' : undefined}>{label[lang]}</Link>
+  const link = ([p, label]: readonly [string, string]) => (
+    <Link key={p} href={href(lang, p)} aria-current={isOn(p) ? 'page' : undefined}>{label}</Link>
   )
   const langSwitch = (
     <div className="lang">

@@ -1,32 +1,32 @@
 import type { Metadata } from 'next'
-import { getSettings } from '@/lib/content'
-import { pick, t, type Lang } from '@/lib/i18n'
+import { getDict, site } from '@/lib/content'
+import type { Lang } from '@/lib/i18n'
 import ContactForm from '@/components/ContactForm'
 import { Socials } from '@/components/Icons'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params
-  return { title: t.nav.contact[lang] }
+  return { title: getDict(lang).ui.nav.contact }
 }
 
 export default async function Contact({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params
-  const s = await getSettings()
+  const { profile, ui, pages } = getDict(lang)
   return (
     <>
       <header className="page-head"><div className="wrap">
-        <h1>{t.getInTouch[lang]}</h1>
-        <p>{lang === 'bn' ? 'ব্যবসা, পার্টনারশিপ, মিডিয়া, অথবা শুধু একটা লেখা ভালো লাগার কথা জানাতে চাইলে লিখুন।' : 'For business, partnerships, media, or just to say a piece of writing moved you.'}</p>
+        <h1>{ui.getInTouch}</h1>
+        <p>{pages.contact.lead}</p>
       </div></header>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap contact">
           <div className="info">
-            {s.email ? <div><small className="label">{t.form.email[lang]}</small><strong><a href={`mailto:${s.email}`}>{s.email}</a></strong></div> : null}
-            {s.phone ? <div><small className="label">{lang === 'bn' ? 'ফোন' : 'Phone'}</small><strong><a href={`tel:${s.phone.replace(/[^0-9+]/g, '')}`}>{s.phone}</a></strong></div> : null}
-            <div><small className="label">{lang === 'bn' ? 'লোকেশন' : 'Location'}</small><strong>{pick(s, 'location', lang)}</strong></div>
-            <div style={{ border: 0 }}><Socials socials={s.socials} /></div>
+            {site.email ? <div><small className="label">{ui.form.email}</small><strong><a href={`mailto:${site.email}`}>{site.email}</a></strong></div> : null}
+            {site.phone ? <div><small className="label">{ui.phone}</small><strong><a href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`}>{site.phone}</a></strong></div> : null}
+            <div><small className="label">{ui.location}</small><strong>{profile.location}</strong></div>
+            <div style={{ border: 0 }}><Socials socials={site.socials} /></div>
           </div>
-          <ContactForm lang={lang} email={s.email} />
+          <ContactForm f={ui.form} email={site.email} />
         </div>
       </section>
     </>

@@ -1,43 +1,42 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getVenture, getVentures, img } from '@/lib/content'
-import { href, pick, num, t, langs, type Lang } from '@/lib/i18n'
+import { getDict, getVenture, site } from '@/lib/content'
+import { href, num, langs, type Lang } from '@/lib/i18n'
 import Prose from '@/components/Prose'
 
-export const dynamicParams = true
+export const dynamicParams = false
 
-export async function generateStaticParams() {
-  const v = await getVentures()
-  return langs.flatMap((lang) => v.map((x: any) => ({ lang, slug: x.slug })))
+export function generateStaticParams() {
+  return langs.flatMap((lang) => site.ventures.map((v) => ({ lang, slug: v.slug })))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params
-  const v = await getVenture(slug)
-  return v ? { title: v.name, description: pick(v, 'summary', lang) } : {}
+  const v = getVenture(lang, slug)
+  return v ? { title: v.name, description: v.summary } : {}
 }
 
 export default async function Venture({ params }: { params: Promise<{ lang: Lang; slug: string }> }) {
   const { lang, slug } = await params
-  const v = await getVenture(slug)
+  const v = getVenture(lang, slug)
   if (!v) notFound()
-  const cover = img(v.cover, 2000, 860)
+  const { ui } = getDict(lang)
   return (
     <>
       <header className="page-head"><div className="wrap">
-        <Link href={href(lang, '/ventures')} className="back label">← {t.allVentures[lang]}</Link>
+        <Link href={href(lang, '/ventures')} className="back label">← {ui.allVentures}</Link>
         <h1>{v.name}</h1>
-        <p>{pick(v, 'tagline', lang)}</p>
+        <p>{v.tagline}</p>
         <div className="facts">
-          {v.role ? <div><small>{t.role[lang]}</small>{v.role}</div> : null}
-          {v.since ? <div><small>{t.since[lang]}</small>{num(v.since, lang)}</div> : null}
-          {v.url ? <div><small>{t.visit[lang]}</small><a href={v.url} target="_blank" rel="noopener noreferrer">{v.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></div> : null}
+          {v.role ? <div><small>{ui.role}</small>{v.role}</div> : null}
+          {v.since ? <div><small>{ui.since}</small>{num(v.since, lang)}</div> : null}
+          {v.url ? <div><small>{ui.visit}</small><a href={v.url} target="_blank" rel="noopener noreferrer">{v.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></div> : null}
         </div>
       </div></header>
       <section className="section" style={{ paddingTop: 10 }}><div className="wrap">
-        {cover ? <div className="article-cover" style={{ backgroundImage: `url(${cover})` }} /> : null}
-        <div className="narrow"><Prose value={pick<any[]>(v, 'body', lang)} /></div>
+        {v.cover ? <div className="article-cover" style={{ backgroundImage: `url(${v.cover})` }} /> : null}
+        <div className="narrow"><Prose value={v.body} /></div>
       </div></section>
     </>
   )

@@ -1,38 +1,40 @@
 import Link from 'next/link'
-import { href, pick, num, fmtDate, t, type Lang } from '@/lib/i18n'
-import { img, youtubeId } from '@/lib/content'
+import { href, num, fmtDate, type Lang } from '@/lib/i18n'
+import { getDict, youtubeId, type Venture, type Milestone, type Post, type MediaItem } from '@/lib/content'
 import type { MediaCard } from './MediaGrid'
 
-export function VentureGrid({ items, lang }: { items: any[]; lang: Lang }) {
+export function VentureGrid({ items, lang }: { items: Venture[]; lang: Lang }) {
+  const ui = getDict(lang).ui
   return (
     <div className="ventures">
       {items.map((v, i) => (
-        <Link key={v._id || v.slug} href={href(lang, `/ventures/${v.slug}`)} className="venture">
-          <div className="n">{num(String(i + 1).padStart(2, '0'), lang)}{v.since ? ` · ${t.since[lang]} ${num(v.since, lang)}` : ''}</div>
-          {v.logo ? <img className="logo-img" src={img(v.logo, 300)} alt="" /> : null}
+        <Link key={v.slug} href={href(lang, `/ventures/${v.slug}`)} className="venture">
+          <div className="n">{num(String(i + 1).padStart(2, '0'), lang)}{v.since ? ` · ${ui.since} ${num(v.since, lang)}` : ''}</div>
+          {v.logo ? <img className="logo-img" src={v.logo} alt="" /> : null}
           <h3>{v.name}</h3>
-          <div className="tl">{pick(v, 'tagline', lang)}</div>
-          <p>{pick(v, 'summary', lang)}</p>
-          <div className="go">{t.readMore[lang]} →</div>
+          <div className="tl">{v.tagline}</div>
+          <p>{v.summary}</p>
+          <div className="go">{ui.readMore} →</div>
         </Link>
       ))}
     </div>
   )
 }
 
-export function Timeline({ items, lang }: { items: any[]; lang: Lang }) {
+export function Timeline({ items, lang }: { items: Milestone[]; lang: Lang }) {
+  const ui = getDict(lang).ui
   return (
     <>
       <div className="legend">
-        <span><i className="f" />{lang === 'bn' ? 'সাফল্য' : 'Win'}</span>
-        <span><i />{lang === 'bn' ? 'শিক্ষা ও জীবন' : 'Lesson & life'}</span>
+        <span><i className="f" />{ui.win}</span>
+        <span><i />{ui.lesson}</span>
       </div>
       <div className="timeline">
         {items.map((m) => (
-          <div key={m._id} className={`step ${m.kind || ''}`}>
+          <div key={m.id} className={`step ${m.kind || ''}`}>
             <div className="year">{num(m.year, lang)}</div>
-            <h3>{pick(m, 'title', lang)}</h3>
-            <p>{pick(m, 'text', lang)}</p>
+            <h3>{m.title}</h3>
+            <p>{m.text}</p>
           </div>
         ))}
       </div>
@@ -40,32 +42,35 @@ export function Timeline({ items, lang }: { items: any[]; lang: Lang }) {
   )
 }
 
-export function PostRows({ items, lang }: { items: any[]; lang: Lang }) {
+export function PostRows({ items, lang }: { items: Post[]; lang: Lang }) {
+  const ui = getDict(lang).ui
+  const cats = ui.categories as Record<string, string>
   return (
     <div className="rows">
       {items.map((p) => (
-        <Link key={p._id} href={href(lang, `/writing/${p.slug}`)} className="row">
+        <Link key={p.slug} href={href(lang, `/writing/${p.slug}`)} className="row">
           <div className="d">{fmtDate(p.date, lang)}</div>
-          <div><h3>{pick(p, 'title', lang)}</h3><p>{pick(p, 'excerpt', lang)}</p></div>
-          <div className="c label">{p.category ? t.categories[p.category]?.[lang] : ''}</div>
+          <div><h3>{p.title}</h3><p>{p.excerpt}</p></div>
+          <div className="c label">{p.category ? cats[p.category] : ''}</div>
         </Link>
       ))}
     </div>
   )
 }
 
-export function toMediaCards(items: any[], lang: Lang): MediaCard[] {
+export function toMediaCards(items: MediaItem[], lang: Lang): MediaCard[] {
+  const types = getDict(lang).ui.mediaTypes as Record<string, string>
   return items.map((m) => {
     const yt = youtubeId(m.url)
     return {
-      key: m._id,
-      title: pick(m, 'title', lang),
-      type: t.mediaTypes[m.type || 'video']?.[lang] || '',
+      key: m.id,
+      title: m.title,
+      type: types[m.type || 'video'] || '',
       source: m.source,
       date: fmtDate(m.date, lang),
       url: m.url,
       yt,
-      thumb: m.thumbnail ? img(m.thumbnail, 900) : yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '',
+      thumb: m.thumbnail || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : ''),
     }
   })
 }
