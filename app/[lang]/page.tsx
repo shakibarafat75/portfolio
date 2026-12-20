@@ -44,7 +44,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       {/* ABOUT */}
       <section className="section">
         <div className="wrap split">
-          <div>
+          <div className="frame">
             {portrait ? <img className="portrait" src={portrait} alt={s.name} /> : <div className="portrait placeholder">S</div>}
           </div>
           <div>

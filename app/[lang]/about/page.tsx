@@ -22,7 +22,7 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
       </div></header>
       <section className="section" style={{ paddingTop: 20 }}>
         <div className="wrap split" style={{ alignItems: 'start' }}>
-          <div>{portrait ? <img className="portrait" src={portrait} alt={s.name} /> : <div className="portrait placeholder">S</div>}</div>
+          <div className="frame">{portrait ? <img className="portrait" src={portrait} alt={s.name} /> : <div className="portrait placeholder">S</div>}</div>
           <div>
             <h2>{s.name}</h2>
             <p className="copy">{s.aboutShort}</p>

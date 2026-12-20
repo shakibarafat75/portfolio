@@ -25,6 +25,9 @@ More background (design history, people, domain): `shakib-info-bd-project-knowle
 8. **Third-party integrations** (Resend email, etc.) are not set up yet. They will be made working later, one by one, when Shakib asks.
 9. **Talk like to a non-developer.** Short and simple. Less is more. When Shakib must do something, give one step per line and say what he will see.
 10. **Language when talking to Shakib:** write Bangla in Bangla script (বাংলা), never Banglish (Bangla in English letters), even when Shakib writes in Banglish. English words and English sentences stay in English.
+11. **Mobile-friendly is a must.** Most visitors use phones. Every change must look right on mobile (about 375px wide) as well as desktop. Shakib checks on his phone.
+12. **Never leave the UI broken or half done.** Finish every change fully. If any CSS or layout is broken anywhere, fix it before asking to deploy.
+13. **Photos:** Shakib sends new photos when he wants a change; Claude does the rest (resize with sharp from node_modules, save in public/images, update site.json). Photos stay in full color and are never cropped (keep the aspect ratio). Hover effect: slow zoom inside a thin light frame (.frame / .gallery in globals.css).
    Name spelling: সাকিব আরাফাত (দন্ত্য স), Shakib Arafat.
 
 ## Where things are
@@ -63,7 +66,7 @@ Categories: `life`, `thoughts`, `work`, `tarpor` (labels in `ui.categories`).
 
 ## Checks before asking to deploy
 - `npm run build` must pass.
-- Look at the changed page in Bangla and English.
+- Look at the changed page in Bangla and English, on desktop and on mobile (375px). Nothing may overflow, overlap or be cut off.
 
 ## Installed skills (`.claude/skills/`)
 - `frontend-design` (Anthropic) — design quality for new UI
