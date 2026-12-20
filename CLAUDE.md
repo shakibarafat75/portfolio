@@ -38,7 +38,7 @@ More background (design history, people, domain): `shakib-info-bd-project-knowle
 | Name, tagline, about story, quote | `content/bn.json` / `content/en.json` → `profile` |
 | Page intro lines | `bn.json` / `en.json` → `pages` |
 | Menu words, buttons, form labels, months | `bn.json` / `en.json` → `ui` |
-| Career summary (home, after the cover) | `career.json` → items: id, from, to (empty = Present), url, brands, stories [{ image, bn: {title, text}, en: {…} }], bn/en: { company, achievements [] }. Newest first |
+| Career summary (home, after the cover) | `career.json` → items: id, from, to (empty = Present), url (company website), logo, brands [{ name, logo, url }], stories [{ image, bn: {title, text}, en: {…} }], bn/en: { company, achievements [] }. Newest first |
 | Ventures | `ventures.json` → items: slug, name, since, url, logo, cover, bn/en: { tagline, summary, role, body } |
 | Journey / timeline | `milestones.json` → items: year, kind (`win`/`life`/`lesson`), bn/en: { title, text } |
 | Writing (blog posts) | `posts.json` → items: slug, date, category, cover, bn/en: { title, excerpt, body } |

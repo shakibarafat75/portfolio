@@ -180,8 +180,17 @@ collections:
               - { label: "ID (English letters, no spaces)", name: id, widget: string }
               - { <<: *text, label: "From year", name: from }
               - { <<: *text, label: "To year (empty = Present)", name: to }
-              - { <<: *text, label: "Website link", name: url }
-              - { label: Brands, name: brands, widget: list, required: false, field: { label: Brand, name: brand, widget: string } }
+              - { <<: *text, label: "Company website", name: url, hint: "e.g. https://techtime.com.bd" }
+              - { label: "Company logo", name: logo, widget: image, required: false }
+              - label: Brands
+                name: brands
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "Brand name", name: name, widget: string }
+                  - { label: "Brand logo", name: logo, widget: image, required: false }
+                  - { <<: *text, label: "Brand website", name: url, hint: "e.g. https://www.mi.com" }
               - label: "বাংলা"
                 name: bn
                 widget: object

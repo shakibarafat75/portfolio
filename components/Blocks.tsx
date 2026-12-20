@@ -21,6 +21,15 @@ export function VentureGrid({ items, lang }: { items: Venture[]; lang: Lang }) {
   )
 }
 
+/** a link that opens in a new tab, or plain text when there is no link */
+function LinkIf({ url, className, children }: { url?: string; className?: string; children: React.ReactNode }) {
+  return url
+    ? <a className={className} href={url} target="_blank" rel="noopener noreferrer">{children}</a>
+    : <span className={className}>{children}</span>
+}
+
+const domain = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')
+
 export function CareerList({ items, lang }: { items: CareerItem[]; lang: Lang }) {
   const ui = getDict(lang).ui
   const period = (c: CareerItem) => (c.from ? `${num(c.from, lang)} — ${c.to ? num(c.to, lang) : ui.present}` : '')
@@ -30,8 +39,23 @@ export function CareerList({ items, lang }: { items: CareerItem[]; lang: Lang })
         <div key={c.id} className="row">
           <div className="d">{period(c)}</div>
           <div>
-            <h3>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.company}</a> : c.company}</h3>
-            {c.brands.length ? <div className="brands">{c.brands.map((b) => <span key={b}>{b}</span>)}</div> : null}
+            <div className="co">
+              {c.logo ? <LinkIf url={c.url} className="co-logo"><img src={c.logo} alt={c.company} loading="lazy" /></LinkIf> : null}
+              <div>
+                <h3><LinkIf url={c.url}>{c.company}</LinkIf></h3>
+                {c.url ? <a className="site" href={c.url} target="_blank" rel="noopener noreferrer">{domain(c.url)} ↗</a> : null}
+              </div>
+            </div>
+            {c.brands.length ? (
+              <div className="brands">
+                {c.brands.map((br, i) => (
+                  <LinkIf key={i} url={br.url} className="brand">
+                    {br.logo ? <img src={br.logo} alt={br.name} loading="lazy" /> : null}
+                    {br.name ? <span>{br.name}</span> : null}
+                  </LinkIf>
+                ))}
+              </div>
+            ) : null}
             {c.stories.length ? (
               <div className="stories">
                 {c.stories.map((st, i) => (

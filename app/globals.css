@@ -147,7 +147,14 @@ html[lang='bn'] .quote { font-weight: 500; font-stretch: 90%; }
 .career .achievements { margin-top: 30px; }
 .career .achievements ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
 .career .achievements li { margin-bottom: 6px; }
-.career .brands span { font-family: var(--head); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 12px; border: 1px solid var(--line); color: var(--muted); }
+.career .co { display: flex; align-items: center; gap: 18px; }
+.career .co-logo { flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; padding: 8px; background: #f4efe9; }
+.career .co-logo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.career .co .site { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.career .co .site:hover { color: var(--text); }
+.career .brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--head); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 12px; border: 1px solid var(--line); color: var(--muted); transition: border-color .3s, color .3s; }
+.career .brand img { display: block; height: 20px; width: auto; max-width: 70px; background: #f4efe9; padding: 2px 4px; box-sizing: content-box; }
+.career a.brand:hover { border-color: var(--muted); color: var(--text); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 46px; }
 .chip { font-family: var(--head); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 7px 16px; border: 1px solid var(--line); color: var(--muted); }
 html[lang='bn'] .chip { letter-spacing: .02em; font-size: 14px; }

@@ -46,7 +46,8 @@ function localize(item: any, lang: Lang) {
 }
 
 export type CareerStory = { image: string; title: string; text: string }
-export type CareerItem = { id: string; from: string; to: string; url: string; brands: string[]; company: string; achievements: string[]; stories: CareerStory[] }
+export type Brand = { name: string; logo: string; url: string }
+export type CareerItem = { id: string; from: string; to: string; url: string; logo: string; brands: Brand[]; company: string; achievements: string[]; stories: CareerStory[] }
 export type Venture = { slug: string; name: string; since: string; url: string; logo: string; cover: string; tagline: string; summary: string; role: string; body: string }
 export type Milestone = { year: string; kind: string; title: string; text: string }
 export type Post = { slug: string; date: string; category: string; cover: string; title: string; excerpt: string; body: string }
