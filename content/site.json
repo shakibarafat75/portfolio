@@ -13,6 +13,56 @@
     "hero": "/images/hero.jpg",
     "portrait": "/images/portrait.png"
   },
+  "career": [
+    {
+      "id": "techtime",
+      "from": "2024",
+      "to": "",
+      "url": "https://techtime.com.bd",
+      "brands": [
+        "MOVR",
+        "Recci",
+        "Motorola",
+        "Black Shark",
+        "Xiaomi"
+      ]
+    },
+    {
+      "id": "movr",
+      "from": "",
+      "to": "",
+      "url": "https://movr.store",
+      "brands": []
+    },
+    {
+      "id": "techshaheb",
+      "from": "",
+      "to": "",
+      "url": "https://techshaheb.com",
+      "brands": []
+    },
+    {
+      "id": "buyo",
+      "from": "",
+      "to": "",
+      "url": "https://buyo.bd",
+      "brands": []
+    },
+    {
+      "id": "farmvaly",
+      "from": "2024",
+      "to": "",
+      "url": "",
+      "brands": []
+    },
+    {
+      "id": "previous",
+      "from": "",
+      "to": "",
+      "url": "",
+      "brands": []
+    }
+  ],
   "ventures": [
     {
       "slug": "techtime",

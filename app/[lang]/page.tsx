@@ -1,14 +1,15 @@
 import Link from 'next/link'
-import { getDict, getVentures, getMilestones, getPosts, getMedia, getPhotos, site } from '@/lib/content'
-import { href, num, type Lang } from '@/lib/i18n'
+import { getDict, getCareer, getVentures, getMilestones, getPosts, getMedia, getPhotos, site } from '@/lib/content'
+import { href, type Lang } from '@/lib/i18n'
 import MediaGrid from '@/components/MediaGrid'
 import Gallery from '@/components/Gallery'
-import { VentureGrid, Timeline, PostRows, toMediaCards } from '@/components/Blocks'
+import { CareerList, VentureGrid, Timeline, PostRows, toMediaCards } from '@/components/Blocks'
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params
   const { profile: s, ui, pages } = getDict(lang)
   const text = pages.home
+  const career = getCareer(lang)
   const ventures = getVentures(lang)
   const milestones = getMilestones(lang)
   const posts = getPosts(lang, 4)
@@ -32,13 +33,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </div>
       </section>
 
-      {/* STATS */}
-      {s.stats?.length ? (
-        <div className="stats">
-          {s.stats.map((x, i) => (
-            <div key={i}><strong>{num(x.value, lang)}</strong><span>{x.label}</span></div>
-          ))}
-        </div>
+      {/* CAREER SUMMARY */}
+      {career.length ? (
+        <section className="section">
+          <div className="wrap">
+            <h2 className="sec-title">{ui.career}</h2>
+            <p className="sec-lead">{text.careerLead}</p>
+            <CareerList items={career} lang={lang} />
+          </div>
+        </section>
       ) : null}
 
       {/* ABOUT */}

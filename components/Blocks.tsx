@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { href, num, fmtDate, type Lang } from '@/lib/i18n'
-import { getDict, youtubeId, type Venture, type Milestone, type Post, type MediaItem } from '@/lib/content'
+import { getDict, youtubeId, type CareerItem, type Venture, type Milestone, type Post, type MediaItem } from '@/lib/content'
 import type { MediaCard } from './MediaGrid'
 
 export function VentureGrid({ items, lang }: { items: Venture[]; lang: Lang }) {
@@ -16,6 +16,26 @@ export function VentureGrid({ items, lang }: { items: Venture[]; lang: Lang }) {
           <p>{v.summary}</p>
           <div className="go">{ui.readMore} →</div>
         </Link>
+      ))}
+    </div>
+  )
+}
+
+export function CareerList({ items, lang }: { items: CareerItem[]; lang: Lang }) {
+  const ui = getDict(lang).ui
+  const period = (c: CareerItem) => (c.from ? `${num(c.from, lang)} — ${c.to ? num(c.to, lang) : ui.present}` : '')
+  return (
+    <div className="rows career">
+      {items.map((c) => (
+        <div key={c.id} className="row">
+          <div className="d">{period(c)}</div>
+          <div>
+            <div className="label">{c.role}</div>
+            <h3>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.company}</a> : c.company}</h3>
+            <p>{c.summary}</p>
+            {c.brands.length ? <div className="brands">{c.brands.map((b) => <span key={b}>{b}</span>)}</div> : null}
+          </div>
+        </div>
       ))}
     </div>
   )

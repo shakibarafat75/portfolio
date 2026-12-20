@@ -33,17 +33,21 @@ function merge<T extends object>(other: T | undefined, own: T | undefined): T {
   return out
 }
 
-function text(lang: Lang, group: 'ventures' | 'milestones' | 'posts' | 'media' | 'photos', id: string): any {
+function text(lang: Lang, group: 'career' | 'ventures' | 'milestones' | 'posts' | 'media' | 'photos', id: string): any {
   const own = (dicts[lang][group] as any)?.[id]
   const other = (dicts[lang === 'bn' ? 'en' : 'bn'][group] as any)?.[id]
   return merge(other, own)
 }
 
+export type CareerItem = (typeof site.career)[number] & { company: string; role: string; summary: string }
 export type Venture = (typeof site.ventures)[number] & { tagline: string; summary: string; role: string; body: string[] }
 export type Milestone = (typeof site.milestones)[number] & { title: string; text: string }
 export type Post = (typeof site.posts)[number] & { title: string; excerpt: string; body: string[] }
 export type MediaItem = { id: string; type: string; url: string; source?: string; date?: string; thumbnail?: string; title: string }
 export type Photo = { id: string; src: string; caption: string }
+
+/** career history, in the order written in site.json (newest first) */
+export const getCareer = (lang: Lang): CareerItem[] => site.career.map((c) => ({ ...c, ...text(lang, 'career', c.id) }))
 
 export const getVentures = (lang: Lang): Venture[] =>
   site.ventures.map((v) => {

@@ -6,30 +6,36 @@
     "aboutShort": "Once, I walked away from everything and started again from zero. It was frightening, but I had my family beside me and a belief that honest work is never wasted. Today I build Techtime, MOVR, TechShaheb and buyo.bd. Alongside the work, this site holds my failures, my wins, my thoughts and the people I love.",
     "aboutBody": [],
     "quote": "Keeping the promises I made to my mother is the greatest motivation I have.",
-    "location": "Bangladesh",
-    "stats": [
-      { "value": "64", "label": "districts covered" },
-      { "value": "5+", "label": "tech brands" },
-      { "value": "4", "label": "ventures" }
-    ]
+    "location": "Bangladesh"
   },
-
   "pages": {
     "home": {
       "venturesLead": "What I’m building",
       "journeyLead": "The wins and the failures — both are mine",
       "writingLead": "Moments, thoughts and lessons",
       "mediaLead": "Videos, press and interviews",
-      "contactLead": "For business, partnerships, media, or just to say a piece of writing moved you."
+      "contactLead": "For business, partnerships, media, or just to say a piece of writing moved you.",
+      "careerLead": "The brands and companies I have worked with"
     },
-    "ventures": { "lead": "Behind every venture is a story, a team, and a lot of sleepless nights." },
-    "writing": { "lead": "Moments, thoughts, lessons and mistakes, written down." },
-    "media": { "lead": "Videos, press, interviews and talks." },
-    "gallery": { "lead": "Work, family, travel and moments worth keeping." },
-    "contact": { "lead": "For business, partnerships, media, or just to say a piece of writing moved you." },
-    "notFound": { "text": "The address may have changed." }
+    "ventures": {
+      "lead": "Behind every venture is a story, a team, and a lot of sleepless nights."
+    },
+    "writing": {
+      "lead": "Moments, thoughts, lessons and mistakes, written down."
+    },
+    "media": {
+      "lead": "Videos, press, interviews and talks."
+    },
+    "gallery": {
+      "lead": "Work, family, travel and moments worth keeping."
+    },
+    "contact": {
+      "lead": "For business, partnerships, media, or just to say a piece of writing moved you."
+    },
+    "notFound": {
+      "text": "The address may have changed."
+    }
   },
-
   "ui": {
     "nav": {
       "home": "Home",
@@ -61,7 +67,20 @@
     "minRead": "min read",
     "phone": "Phone",
     "location": "Location",
-    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
     "categories": {
       "all": "All",
       "life": "Life",
@@ -84,10 +103,16 @@
       "sending": "Sending…",
       "ok": "Thank you! Your message has arrived.",
       "err": "Sorry, it could not be sent. Please email directly.",
-      "topics": ["Business / Partnership", "Media / Interview", "About a piece of writing", "Other"]
-    }
+      "topics": [
+        "Business / Partnership",
+        "Media / Interview",
+        "About a piece of writing",
+        "Other"
+      ]
+    },
+    "career": "Career summary",
+    "present": "Present"
   },
-
   "ventures": {
     "techtime": {
       "tagline": "Nationwide mobile & gadget distribution",
@@ -114,32 +139,79 @@
       "body": []
     }
   },
-
-  "milestones": {
-    "m1": { "title": "Meeting my life partner", "text": "A boy of twenty-one and a girl of eighteen. That meeting became a lifetime." },
-    "m2": { "title": "Starting over from zero", "text": "Leaving a large company to begin again. The year and the full story are coming soon." },
-    "m3": { "title": "Techtime begins", "text": "Techtime launched in December 2024." },
-    "m4": { "title": "Nationwide distribution", "text": "Reaching all of Bangladesh through a partner network in two years." }
+  "career": {
+    "techtime": {
+      "company": "Techtime Business Solutions Ltd.",
+      "role": "Founder & Managing Director",
+      "summary": "Nationwide mobile and gadget distribution, reaching all of Bangladesh through a partner network."
+    },
+    "movr": {
+      "company": "MOVR",
+      "role": "Founder",
+      "summary": "Our own lifestyle tech brand."
+    },
+    "techshaheb": {
+      "company": "TechShaheb",
+      "role": "Founder",
+      "summary": "Tech reviews in Bangla and English."
+    },
+    "buyo": {
+      "company": "buyo.bd",
+      "role": "Founder",
+      "summary": "Online gadget store."
+    },
+    "farmvaly": {
+      "company": "Farmvaly Bangladesh",
+      "role": "Founder & Managing Director",
+      "summary": "[Details coming from Shakib]"
+    },
+    "previous": {
+      "company": "[Previous company name]",
+      "role": "[Title]",
+      "summary": "[Short description of the work goes here]"
+    }
   },
-
+  "milestones": {
+    "m1": {
+      "title": "Meeting my life partner",
+      "text": "A boy of twenty-one and a girl of eighteen. That meeting became a lifetime."
+    },
+    "m2": {
+      "title": "Starting over from zero",
+      "text": "Leaving a large company to begin again. The year and the full story are coming soon."
+    },
+    "m3": {
+      "title": "Techtime begins",
+      "text": "Techtime launched in December 2024."
+    },
+    "m4": {
+      "title": "Nationwide distribution",
+      "text": "Reaching all of Bangladesh through a partner network in two years."
+    }
+  },
   "posts": {
     "amar-ma": {
       "title": "My Mother",
       "excerpt": "About the woman our whole family revolved around.",
-      "body": ["About the woman our whole family revolved around. This is a sample post; the real story is coming soon."]
+      "body": [
+        "About the woman our whole family revolved around. This is a sample post; the real story is coming soon."
+      ]
     },
     "tarpor-1": {
       "title": "Tarpor — Part 1",
       "excerpt": "A boy of twenty-one and a girl of eighteen.",
-      "body": ["A boy of twenty-one and a girl of eighteen. This is a sample post; the real story is coming soon."]
+      "body": [
+        "A boy of twenty-one and a girl of eighteen. This is a sample post; the real story is coming soon."
+      ]
     },
     "starting-over": {
       "title": "Starting again from zero",
       "excerpt": "The day I walked away.",
-      "body": ["The day I walked away. This is a sample post; the real story is coming soon."]
+      "body": [
+        "The day I walked away. This is a sample post; the real story is coming soon."
+      ]
     }
   },
-
   "media": {},
   "photos": {}
 }
