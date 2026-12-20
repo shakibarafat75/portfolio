@@ -60,7 +60,7 @@ Categories: `life`, `thoughts`, `work`, `tarpor` (labels in `ui.categories`).
 
 ### CMS (Decap) setup
 - Opens at `/admin`. Login with GitHub through our own routes `/api/auth` and `/api/auth/callback`.
-- Needs a GitHub OAuth App (callback URL `https://<site>/api/auth/callback`) and these Vercel Environment Variables: `OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`.
+- Needs a GitHub OAuth App (callback URL `https://www.shakib.info.bd/api/auth/callback` — www is the main domain; the bare domain redirects to it) and these Vercel Environment Variables: `OAUTH_GITHUB_CLIENT_ID`, `OAUTH_GITHUB_CLIENT_SECRET`.
 - On this computer: run `npx decap-server` and open http://localhost:3000/admin to edit local files without GitHub.
 
 ## Code map
