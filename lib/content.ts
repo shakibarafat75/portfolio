@@ -55,8 +55,24 @@ export type MediaItem = { type: string; url: string; source?: string; date?: str
 export type Photo = { src: string; caption: string }
 
 /** career history, in the order written in career.json (newest first) */
+/** career history, in the order written in career.json (newest first).
+ *  The CMS leaves out fields that were never filled in, so every field gets a safe default here. */
 export const getCareer = (lang: Lang): CareerItem[] =>
-  careerJson.items.map((c) => ({ ...localize(c, lang), stories: (c.stories || []).map((st) => localize(st, lang)) }) as CareerItem)
+  (careerJson.items as any[]).map((c) => {
+    const x = localize(c, lang)
+    return {
+      ...x,
+      id: c.id || '',
+      from: c.from || '',
+      to: /^present$/i.test(c.to || '') ? '' : c.to || '',
+      url: c.url || '',
+      logo: c.logo || '',
+      company: x.company || c.id || '',
+      brands: (c.brands || []).filter((b: any) => b && (b.name || b.logo)),
+      achievements: x.achievements || [],
+      stories: (c.stories || []).map((st: any) => localize(st, lang)),
+    } as CareerItem
+  })
 
 export const getVentures = (lang: Lang): Venture[] =>
   venturesJson.items.map((v) => {

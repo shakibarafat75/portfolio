@@ -1,38 +1,6 @@
 {
   "items": [
     {
-      "slug": "amar-ma",
-      "date": "2026-12-08",
-      "category": "life",
-      "cover": "",
-      "bn": {
-        "title": "আমার মা",
-        "excerpt": "যাঁকে ঘিরে আমাদের পুরো পরিবার ঘুরত, তাঁর কথা।",
-        "body": "যাঁকে ঘিরে আমাদের পুরো পরিবার ঘুরত, তাঁর কথা। এটা একটা নমুনা লেখা, আসল লেখা শীঘ্রই।"
-      },
-      "en": {
-        "title": "My Mother",
-        "excerpt": "About the woman our whole family revolved around.",
-        "body": "About the woman our whole family revolved around. This is a sample post; the real story is coming soon."
-      }
-    },
-    {
-      "slug": "tarpor-1",
-      "date": "2026-12-01",
-      "category": "tarpor",
-      "cover": "",
-      "bn": {
-        "title": "তারপর — পর্ব ১",
-        "excerpt": "একুশ বছরের একটা ছেলে আর আঠারো বছরের একটা মেয়ে।",
-        "body": "একুশ বছরের একটা ছেলে আর আঠারো বছরের একটা মেয়ে। এটা একটা নমুনা লেখা, আসল লেখা শীঘ্রই।"
-      },
-      "en": {
-        "title": "Tarpor — Part 1",
-        "excerpt": "A boy of twenty-one and a girl of eighteen.",
-        "body": "A boy of twenty-one and a girl of eighteen. This is a sample post; the real story is coming soon."
-      }
-    },
-    {
       "slug": "starting-over",
       "date": "2026-11-20",
       "category": "thoughts",
